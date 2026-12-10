@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>멜로디레터 · 세상에 하나뿐인 그 사람의 노래</title>
+<meta name="description" content="이름과 사연만 알려주세요. 10분 만에 세상에 하나뿐인 맞춤 노래와 커버 일러스트를 만들어 드립니다. 생일·청혼·칠순·기념일 선물." />
+<meta name="theme-color" content="#fffaf4" />
+<meta property="og:title" content="멜로디레터 · 세상에 하나뿐인 그 사람의 노래" />
+<meta property="og:description" content="이름과 사연만 알려주세요. 그 사람만을 위한 노래 한 곡을 선물하세요." />
+<meta property="og:image" content="https://macerygood-code.github.io/melody-letter/sample-birthday-cover.webp" />
+<meta property="og:image:width" content="1000" />
+<meta property="og:image:height" content="1000" />
+<meta property="og:url" content="https://macerygood-code.github.io/melody-letter/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="멜로디레터" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff6b5a'/%3E%3Cpath d='M26 44V22l18-4v22' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='21' cy='45' r='5' fill='%23fff'/%3E%3Ccircle cx='39' cy='41' r='5' fill='%23fff'/%3E%3C/svg%3E" />
+<style>
+  /* ========== 기본 설정 ========== */
+  :root{
+    --ink:#2c2430;
+    --ink-soft:#5f5563;
+    --ink-faint:#6f6474;
+    --cream:#fffaf4;
+    --cream-2:#fdf1e7;
+    --paper:#ffffff;
+    --peach:#ffd8c6;
+    --peach-soft:#ffe9dd;
+    --coral:#f4634f;
+    --coral-dark:#d94b38;
+    --plum:#5a3757;
+    --plum-soft:#8b6a88;
+    --mint:#cfe7da;
+    --gold:#e3a94a;
+    --line:#efe2d8;
+    --shadow-s:0 2px 8px rgba(70,40,50,.06);
+    --shadow-m:0 10px 30px rgba(70,40,50,.10);
+    --shadow-l:0 24px 60px rgba(70,40,50,.16);
+    --radius:20px;
+    --radius-s:14px;
+    --max:1080px;
+    --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    --serif:"Hahmlet","Iowan Old Style","Apple Garamond","Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","AppleMyungjo",Georgia,"Times New Roman",serif;
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    font-family:var(--font);
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.65;
+    letter-spacing:-.01em;
+    word-break:keep-all;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;}
+  input,select,textarea{font:inherit;color:inherit;}
+  a{color:inherit;}
+  ::selection{background:var(--peach);color:var(--ink);}
+  :focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px;}
+  section{padding:64px 0;position:relative;}
+  @media(min-width:768px){section{padding:92px 0;}}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;font-weight:700;letter-spacing:.14em;
+    color:var(--coral-dark);text-transform:uppercase;
+    margin:0 0 14px;
+  }
+  .eyebrow::before{content:"";width:18px;height:2px;background:var(--coral);border-radius:2px;}
+  h2.title{
+    font-family:var(--serif);
+    font-size:clamp(26px,6.2vw,42px);
+    line-height:1.28;letter-spacing:-.02em;
+    margin:0 0 14px;font-weight:700;
+  }
+  .lead{color:var(--ink-soft);font-size:clamp(15px,3.9vw,17px);margin:0;max-width:56ch;}
+
+  /* ========== 상단 내비 ========== */
+  .nav{
+    position:sticky;top:0;z-index:60;
+    background:rgba(255,250,244,.86);
+    -webkit-backdrop-filter:saturate(160%) blur(14px);
+    backdrop-filter:saturate(160%) blur(14px);
+    border-bottom:1px solid rgba(239,226,216,.7);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px;}
+  .brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;letter-spacing:-.02em;}
+  .brand-mark{
+    width:30px;height:30px;border-radius:9px;flex:none;
+    background:linear-gradient(145deg,var(--coral),#ff8a6b);
+    display:grid;place-items:center;box-shadow:0 4px 10px rgba(244,99,79,.32);
+  }
+  .brand-mark svg{width:18px;height:18px;}
+  .brand-name{font-size:16.5px;}
+  .brand-name small{display:block;font-size:9px;letter-spacing:.22em;color:var(--ink-faint);font-weight:700;line-height:1;margin-top:1px;}
+  .nav-links{display:none;gap:26px;font-size:14px;font-weight:600;color:var(--ink-soft);}
+  .nav-links a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent;}
+  .nav-links a:hover{color:var(--ink);border-bottom-color:var(--peach);}
+  .nav-cta{
+    font-size:13.5px;font-weight:700;padding:9px 16px;border-radius:999px;
+    background:var(--ink);color:var(--cream);text-decoration:none;white-space:nowrap;
+    transition:transform .18s ease,background .18s ease;
+  }
+  .nav-cta:hover{transform:translateY(-1px);background:#000;}
+  @media(min-width:860px){
+    .nav-links{display:flex;}
+    .nav-inner{height:70px;}
+  }
+
+  /* ========== 히어로 ========== */
+  .hero{
+    padding:34px 0 20px;
+    background:
+      radial-gradient(90vw 60vw at 88% -12%,var(--peach-soft) 0%,rgba(255,233,221,0) 62%),
+      radial-gradient(70vw 50vw at 4% 8%,#f3ece2 0%,rgba(243,236,226,0) 60%),
+      var(--cream);
+    overflow:hidden;
+  }
+  .hero-grid{display:grid;gap:34px;align-items:center;}
+  @media(min-width:900px){
+    .hero{padding:58px 0 40px;}
+    .hero-grid{grid-template-columns:1.02fr .98fr;gap:48px;}
+  }
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:7px 13px 7px 9px;font-size:12.5px;font-weight:700;color:var(--plum);
+    box-shadow:var(--shadow-s);margin-bottom:20px;
+  }
+  .hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(244,99,79,.16);}
+  h1{
+    font-family:var(--serif);
+    font-size:clamp(32px,9.2vw,58px);
+    line-height:1.18;letter-spacing:-.035em;
+    margin:0 0 18px;font-weight:700;
+  }
+  h1 em{
+    font-style:normal;position:relative;color:var(--coral-dark);white-space:nowrap;
+    background:linear-gradient(180deg,transparent 66%,var(--peach) 66%,var(--peach) 93%,transparent 93%);
+    padding:0 .05em;
+  }
+  .hero-sub{font-size:clamp(15px,4.1vw,18px);color:var(--ink-soft);margin:0 0 26px;max-width:33ch;}
+  .hero-sub strong{color:var(--ink);font-weight:700;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    padding:15px 24px;border-radius:14px;font-weight:800;font-size:15.5px;
+    text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+    border:1px solid transparent;
+  }
+  .btn-primary{
+    background:linear-gradient(180deg,#ff7357,var(--coral) 55%,var(--coral-dark));
+    color:#fff;box-shadow:0 8px 20px rgba(244,99,79,.30),inset 0 1px 0 rgba(255,255,255,.28);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(244,99,79,.36);}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink);box-shadow:var(--shadow-s);}
+  .btn-ghost:hover{transform:translateY(-2px);border-color:var(--peach);}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:16px;margin-top:26px;font-size:12.5px;color:var(--ink-faint);font-weight:600;}
+  .hero-meta span{display:inline-flex;align-items:center;gap:6px;}
+  .hero-meta svg{width:15px;height:15px;flex:none;color:var(--coral);}
+
+  /* --- 앨범 카드 --- */
+  .player-card{
+    position:relative;background:#fff;border-radius:26px;padding:16px;
+    box-shadow:var(--shadow-l);border:1px solid rgba(255,255,255,.9);
+    transform:rotate(-.5deg);
+  }
+  .player-card::before{
+    content:"";position:absolute;inset:-8px;border-radius:32px;z-index:-1;
+    background:linear-gradient(140deg,var(--peach),#f6e7d5 45%,var(--mint));
+    opacity:.55;filter:blur(2px);
+  }
+  .cover-wrap{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:1/1;background:var(--cream-2);}
+  .cover-wrap img{width:100%;height:100%;object-fit:cover;object-position:center 55%;}
+  @media(max-width:640px){
+    .cover-wrap{aspect-ratio:4/3;}
+    .cover-caption .t{font-size:16px;}
+  }
+  .cover-wrap::after{
+    content:"";position:absolute;inset:auto 0 0 0;height:45%;
+    background:linear-gradient(180deg,rgba(44,36,48,0),rgba(44,36,48,.38));
+    pointer-events:none;
+  }
+  .cover-tag{
+    position:absolute;top:12px;left:12px;z-index:2;
+    display:inline-flex;align-items:center;gap:6px;
+    background:rgba(255,250,244,.92);color:var(--plum);
+    font-size:11px;font-weight:800;letter-spacing:.06em;
+    padding:6px 11px;border-radius:999px;box-shadow:var(--shadow-s);
+  }
+  .cover-tag .live{width:6px;height:6px;border-radius:50%;background:var(--coral);animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.35;transform:scale(.8);}}
+  .cover-caption{position:absolute;left:14px;right:14px;bottom:12px;z-index:2;color:#fff;}
+  .cover-caption .t{font-family:var(--serif);font-size:17px;font-weight:700;line-height:1.3;margin:0;}
+  .cover-caption .s{font-size:11.5px;opacity:.82;margin:2px 0 0;letter-spacing:.02em;}
+
+  .player-body{padding:14px 4px 4px;}
+  .player-top{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .track-title{font-size:14.5px;font-weight:800;margin:0;letter-spacing:-.01em;}
+  .track-meta{font-size:11.5px;color:var(--ink-faint);margin:2px 0 0;}
+  .play-btn{
+    width:50px;height:50px;flex:none;border-radius:50%;display:grid;place-items:center;
+    background:var(--ink);color:#fff;box-shadow:0 6px 16px rgba(44,36,48,.28);
+    transition:transform .16s ease,background .16s ease;
+  }
+  .play-btn:hover{transform:scale(1.06);background:#000;}
+  .play-btn svg{width:20px;height:20px;margin-left:1px;}
+  .play-btn .icon-pause{display:none;margin-left:0;}
+  .player-card.playing .play-btn .icon-play{display:none;}
+  .player-card.playing .play-btn .icon-pause{display:block;}
+
+  .seek-row{display:flex;align-items:center;gap:10px;margin-top:12px;}
+  .time{font-size:11px;font-variant-numeric:tabular-nums;color:var(--ink-faint);min-width:32px;font-weight:600;}
+  .time.right{text-align:right;}
+  input[type=range].seek{
+    -webkit-appearance:none;appearance:none;flex:1;height:22px;background:transparent;margin:0;
+  }
+  input[type=range].seek::-webkit-slider-runnable-track{height:4px;border-radius:99px;background:linear-gradient(to right,var(--coral) var(--p,0%),#eee5dd var(--p,0%));}
+  input[type=range].seek::-moz-range-track{height:4px;border-radius:99px;background:#eee5dd;}
+  input[type=range].seek::-moz-range-progress{height:4px;border-radius:99px;background:var(--coral);}
+  input[type=range].seek::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--coral);margin-top:-5px;box-shadow:0 1px 4px rgba(0,0,0,.18);}
+  input[type=range].seek::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--coral);}
+
+  .wave{display:flex;align-items:flex-end;gap:3px;height:26px;margin-top:10px;opacity:.85;}
+  .wave i{flex:1;background:linear-gradient(180deg,var(--peach),var(--coral));border-radius:2px;height:22%;transition:height .2s ease;}
+  .wave i:nth-child(2n){height:38%;}
+  .wave i:nth-child(3n){height:54%;}
+  .wave i:nth-child(5n){height:72%;}
+  .wave i:nth-child(7n){height:30%;}
+  .player-card.playing .wave i{animation:wave 1.1s ease-in-out infinite alternate;}
+  .wave i:nth-child(3n){animation-delay:.18s;}
+  .wave i:nth-child(4n){animation-delay:.32s;}
+  .wave i:nth-child(5n){animation-delay:.46s;}
+  .wave i:nth-child(7n){animation-delay:.6s;}
+  @keyframes wave{from{height:16%;}to{height:100%;}}
+  .player-actions{display:flex;gap:8px;margin-top:12px;}
+  .mini-btn{
+    flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    font-size:12.5px;font-weight:700;padding:10px 8px;border-radius:11px;
+    background:var(--cream);border:1px solid var(--line);color:var(--plum);
+    transition:background .16s ease;
+  }
+  .mini-btn:hover{background:var(--peach-soft);}
+  .mini-btn svg{width:15px;height:15px;}
+
+  /* --- 샘플 전환 탭 --- */
+  .sample-tabs{
+    display:flex;gap:5px;background:var(--cream);border:1px solid var(--line);
+    border-radius:999px;padding:5px;margin:0 0 14px;
+  }
+  .sample-tab{
+    flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    font-size:11.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;
+    padding:9px 4px;border-radius:999px;color:var(--ink-faint);
+    transition:background .16s ease,color .16s ease,box-shadow .16s ease;
+  }
+  .sample-tab .em{font-size:13px;line-height:1;}
+  .sample-tab:hover{color:var(--ink);}
+  .sample-tab.is-active{background:#fff;color:var(--ink);box-shadow:0 2px 7px rgba(70,40,50,.13);}
+
+  /* --- 가사 카드 --- */
+  .lyric-card{
+    margin-top:14px;background:linear-gradient(180deg,#fffdf9,#fdf4ea);
+    border:1px dashed #e8d3bf;border-radius:16px;padding:16px 18px 18px;
+    position:relative;overflow:hidden;
+  }
+  .lyric-card::before{
+    content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+    width:74px;height:18px;background:rgba(244,99,79,.16);border-radius:0 0 8px 8px;
+  }
+  .lyric-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;}
+  .lyric-label{font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--coral-dark);text-transform:uppercase;}
+  .lyric-heart{color:var(--coral);font-size:13px;}
+  .lyric-text{
+    font-family:var(--serif);font-size:14.5px;line-height:2;color:#4a3c46;margin:0;
+    white-space:pre-line;
+  }
+  .lyric-text .l{display:block;min-height:.4em;}
+  .lyric-text .l.hl{
+    background:linear-gradient(180deg,transparent 62%,rgba(255,214,190,.92) 62%,rgba(255,214,190,.92) 96%,transparent 96%);
+  }
+  .lyric-card.collapsed .lyric-text{
+    max-height:6em;overflow:hidden;
+    -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);
+    mask-image:linear-gradient(180deg,#000 55%,transparent);
+  }
+  .lyric-more{font-size:12px;font-weight:700;color:var(--coral-dark);padding:6px 0 0;}
+
+  /* ========== 신뢰 띠 ========== */
+  .trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fffdf9;padding:18px 0;}
+  .trust-row{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 10px;}
+  .trust-item{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:700;color:var(--ink-soft);}
+  .trust-item svg{width:18px;height:18px;color:var(--coral);flex:none;}
+  @media(min-width:680px){.trust-row{grid-template-columns:repeat(4,1fr);}}
+
+  /* ========== 순간들 ========== */
+  .moments-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:30px;}
+  .moment-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+  @media(min-width:760px){.moment-grid{grid-template-columns:repeat(3,1fr);gap:16px;}}
+  .moment{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius-s);
+    padding:18px 16px;text-align:left;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+  }
+  .moment:hover{transform:translateY(-3px);box-shadow:var(--shadow-m);border-color:var(--peach);}
+  .moment .emoji{font-size:24px;line-height:1;display:block;margin-bottom:10px;}
+  .moment .name{font-weight:800;font-size:14.5px;display:block;}
+  .moment .desc{font-size:12px;color:var(--ink-faint);display:block;margin-top:3px;line-height:1.5;}
+
+  /* ========== 상품 ========== */
+  .pricing{background:linear-gradient(180deg,var(--cream) 0%,#fdf3ea 40%,var(--cream) 100%);}
+  .price-grid{display:grid;gap:16px;margin-top:34px;}
+  @media(min-width:820px){.price-grid{grid-template-columns:1fr 1fr;gap:22px;align-items:stretch;}}
+  .plan{
+    position:relative;background:#fff;border:1px solid var(--line);border-radius:24px;
+    padding:26px 22px 24px;display:flex;flex-direction:column;
+    box-shadow:var(--shadow-s);transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .plan:hover{transform:translateY(-3px);box-shadow:var(--shadow-m);}
+  .plan.special{
+    border:2px solid var(--coral);
+    background:linear-gradient(180deg,#fffdfb,#fff4ee);
+    box-shadow:0 16px 40px rgba(244,99,79,.16);
+  }
+  @media(min-width:820px){.plan.special{transform:translateY(-8px);} .plan.special:hover{transform:translateY(-11px);}}
+  .plan-flag{
+    position:absolute;top:-13px;right:20px;
+    background:var(--coral);color:#fff;font-size:11px;font-weight:800;
+    letter-spacing:.04em;padding:6px 12px;border-radius:999px;
+    box-shadow:0 6px 14px rgba(244,99,79,.32);
+  }
+  .plan-kicker{font-size:11.5px;font-weight:800;letter-spacing:.16em;color:var(--ink-faint);text-transform:uppercase;}
+  .plan-name{font-family:var(--serif);font-size:26px;font-weight:700;margin:6px 0 4px;letter-spacing:-.02em;}
+  .plan-desc{font-size:13px;color:var(--ink-soft);margin:0 0 18px;min-height:2.6em;}
+  .plan-price{display:flex;align-items:baseline;gap:6px;margin-bottom:4px;}
+  .plan-price .num{font-size:40px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;}
+  .plan-price .won{font-size:16px;font-weight:700;color:var(--ink-soft);}
+  .plan-price-note{font-size:12px;color:var(--ink-faint);margin:0 0 20px;}
+  .features{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px;}
+  .features li{display:flex;gap:9px;font-size:13.5px;color:var(--ink-soft);line-height:1.5;}
+  .features li svg{width:17px;height:17px;flex:none;margin-top:2px;color:#58a882;}
+  .features li.off{color:#b3a9b3;text-decoration:line-through;text-decoration-color:rgba(179,169,179,.6);}
+  .features li.off svg{color:#cfc6cf;}
+  .features li b{color:var(--ink);font-weight:700;}
+  .plan .btn{margin-top:auto;width:100%;}
+  .plan-note{font-size:11.5px;color:var(--ink-faint);text-align:center;margin:10px 0 0;}
+
+  /* ========== 제작 과정 ========== */
+  .steps{display:grid;gap:14px;margin-top:34px;counter-reset:step;}
+  @media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr);gap:18px;}}
+  .step{
+    position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 20px 22px;
+  }
+  .step-num{
+    width:36px;height:36px;border-radius:12px;display:grid;place-items:center;
+    background:var(--peach-soft);color:var(--coral-dark);font-weight:800;font-size:14px;
+    margin-bottom:14px;font-variant-numeric:tabular-nums;
+  }
+  .step h3{margin:0 0 6px;font-size:16px;letter-spacing:-.02em;}
+  .step p{margin:0;font-size:13px;color:var(--ink-soft);line-height:1.6;}
+  .step .time{display:inline-block;margin-top:12px;font-size:11.5px;font-weight:800;color:var(--plum);background:#f3ece8;padding:4px 9px;border-radius:6px;min-width:0;}
+
+  /* ========== 주문 폼 ========== */
+  .order{background:var(--plum);color:#fff8f2;position:relative;overflow:hidden;}
+  .order::before{
+    content:"";position:absolute;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,138,107,.30),rgba(255,138,107,0) 70%);
+    top:-220px;right:-190px;pointer-events:none;
+  }
+  .order .eyebrow{color:#ffb7a2;}
+  .order .eyebrow::before{background:#ffb7a2;}
+  .order h2.title{color:#fffaf4;}
+  .order .lead{color:rgba(255,248,242,.74);}
+  .order-inner{position:relative;z-index:1;margin-top:34px;display:grid;gap:22px;}
+  @media(min-width:900px){.order-inner{grid-template-columns:.85fr 1.15fr;gap:34px;align-items:start;}}
+  .order-aside{display:grid;gap:12px;}
+  .aside-card{
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+    border-radius:16px;padding:16px 18px;
+  }
+  .aside-card h4{margin:0 0 6px;font-size:13.5px;color:#ffd9c6;font-weight:800;}
+  .aside-card p{margin:0;font-size:12.5px;line-height:1.65;color:rgba(255,248,242,.78);}
+  .form-card{
+    background:#fffdf9;color:var(--ink);border-radius:24px;padding:22px 18px 24px;
+    box-shadow:0 26px 60px rgba(0,0,0,.28);
+  }
+  @media(min-width:640px){.form-card{padding:30px 28px 30px;}}
+  .form-title{font-family:var(--serif);font-size:22px;margin:0 0 4px;letter-spacing:-.02em;}
+  .form-sub{font-size:12.5px;color:var(--ink-faint);margin:0 0 22px;}
+  .field{margin-bottom:16px;}
+  .field-row{display:grid;gap:14px;}
+  @media(min-width:560px){.field-row{grid-template-columns:1fr 1fr;}}
+  .field label,.field > .label{display:block;font-size:12.5px;font-weight:800;margin-bottom:7px;color:var(--ink);}
+  .label .req,.field label .req{color:var(--coral);margin-left:4px;}
+  .label .opt,.field label .opt{color:var(--ink-faint);font-weight:600;font-size:11px;margin-left:7px;}
+  .label .opt::before,.field label .opt::before{content:"· ";color:#c9bdc6;}
+  .input,.select,.textarea{
+    width:100%;background:#fff;border:1.5px solid #e9dcd2;border-radius:11px;
+    padding:12px 13px;font-size:15px;line-height:1.4;color:var(--ink);
+    transition:border-color .15s ease,box-shadow .15s ease;
+    -webkit-appearance:none;appearance:none;
+  }
+  .textarea{min-height:96px;resize:vertical;}
+  .input::placeholder,.textarea::placeholder{color:#b9adb6;}
+  .input:focus,.select:focus,.textarea:focus{
+    outline:none;border-color:var(--coral);box-shadow:0 0 0 4px rgba(244,99,79,.12);
+  }
+  .select{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%236f6470' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center;padding-right:38px;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:7px;}
+  .chip{position:relative;}
+  .chip input{position:absolute;opacity:0;width:1px;height:1px;}
+  .chip span{
+    display:inline-block;padding:8px 13px;border-radius:999px;font-size:12.5px;font-weight:700;
+    background:#fff;border:1.5px solid #e9dcd2;color:var(--ink-soft);cursor:pointer;
+    transition:all .15s ease;
+  }
+  .chip input:checked + span{background:var(--ink);border-color:var(--ink);color:#fff;}
+  .chip input:focus-visible + span{outline:3px solid var(--coral);outline-offset:2px;}
+  .plan-pick{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+  .plan-pick .chip span{display:block;text-align:center;padding:12px 8px;border-radius:12px;}
+  .plan-pick .chip b{display:block;font-size:12.5px;}
+  .plan-pick .chip i{display:block;font-style:normal;font-size:11px;opacity:.72;margin-top:2px;}
+  .consent{display:flex;gap:9px;align-items:flex-start;font-size:11.5px;color:var(--ink-soft);line-height:1.55;margin:4px 0 18px;}
+  .consent input{margin:2px 0 0;width:16px;height:16px;accent-color:var(--coral);flex:none;}
+  .consent a{color:var(--coral-dark);font-weight:700;}
+  .form-card .btn{width:100%;}
+  .form-foot{font-size:11px;color:var(--ink-faint);text-align:center;margin:10px 0 0;line-height:1.6;}
+  .field-error{font-size:11.5px;color:var(--coral-dark);font-weight:700;margin:5px 0 0;display:none;}
+  .field.invalid .input,.field.invalid .select,.field.invalid .textarea{border-color:var(--coral);background:#fff8f6;}
+  .field.invalid .field-error{display:block;}
+
+  /* ========== FAQ ========== */
+  .faq-list{margin-top:30px;border-top:1px solid var(--line);}
+  .faq-list details{border-bottom:1px solid var(--line);}
+  .faq-list summary{
+    list-style:none;cursor:pointer;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
+    padding:19px 2px;font-size:14.5px;font-weight:700;line-height:1.5;
+  }
+  .faq-list summary::-webkit-details-marker{display:none;}
+  .faq-list summary .plus{
+    width:24px;height:24px;flex:none;border-radius:50%;background:var(--cream-2);color:var(--coral-dark);
+    display:grid;place-items:center;font-size:16px;font-weight:700;line-height:1;transition:transform .2s ease;
+  }
+  .faq-list details[open] summary .plus{transform:rotate(45deg);background:var(--coral);color:#fff;}
+  .faq-list .answer{padding:0 2px 20px;font-size:13.5px;color:var(--ink-soft);line-height:1.75;margin:0;}
+  .faq-list .answer strong{color:var(--ink);}
+
+  /* ========== 최종 CTA ========== */
+  .final{padding:0 0 64px;}
+  .final-card{
+    position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#ffd9c6,#f7e4d2 48%,#d9ece1);
+    border-radius:26px;padding:38px 24px;text-align:center;
+    border:1px solid rgba(255,255,255,.8);
+  }
+  .final-card h2{font-family:var(--serif);font-size:clamp(24px,6vw,36px);line-height:1.3;margin:0 0 10px;letter-spacing:-.02em;}
+  .final-card p{color:#5f4a52;font-size:14px;margin:0 0 22px;}
+  .final-card .btn{background:var(--ink);color:#fff;box-shadow:0 10px 24px rgba(44,36,48,.24);}
+  .final-card .btn:hover{background:#000;transform:translateY(-2px);}
+  .final-note{font-size:11.5px;color:#7c6570;margin-top:14px;}
+
+  /* ========== 푸터 ========== */
+  footer{background:#241d27;color:#cfc4cd;padding:34px 0 90px;font-size:12px;line-height:1.8;}
+  .foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:18px;}
+  .foot-brand{display:flex;align-items:center;gap:9px;color:#fff8f2;font-weight:800;font-size:15px;}
+  .foot-brand small{display:block;font-size:9px;letter-spacing:.2em;color:#9b8e9b;font-weight:700;}
+  .foot-links{display:flex;flex-wrap:wrap;gap:14px;font-weight:600;}
+  .foot-links a{color:#cfc4cd;text-decoration:none;}
+  .foot-links a:hover{color:#fff;}
+  .foot-info{color:#9b8e9b;font-size:11.5px;}
+  .foot-info strong{color:#cfc4cd;font-weight:600;}
+  .foot-info a{color:#cfc4cd;text-decoration:underline;text-underline-offset:2px;}
+  .foot-info a:hover{color:#fff;}
+
+  /* ========== 모바일 고정 CTA ========== */
+  .sticky-cta{
+    position:fixed;left:0;right:0;bottom:0;z-index:70;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(255,250,244,.94);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);
+    transform:translateY(110%);transition:transform .28s ease;
+  }
+  .sticky-cta.show{transform:translateY(0);}
+  .sticky-cta .btn{width:100%;padding:14px;font-size:15px;}
+  .sticky-cta .price-tag{font-size:12px;color:var(--ink-faint);text-align:center;margin:0 0 6px;font-weight:700;}
+  @media(min-width:900px){.sticky-cta{display:none;} footer{padding-bottom:34px;}}
+
+  /* ========== 모달 ========== */
+  .modal{
+    position:fixed;inset:0;z-index:100;display:none;
+    align-items:center;justify-content:center;padding:16px;
+    background:rgba(30,23,33,.55);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+  }
+  .modal.open{display:flex;animation:fadeIn .2s ease;}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .modal-box{
+    background:#fffdf9;border-radius:22px;width:100%;max-width:460px;max-height:88vh;overflow:auto;
+    box-shadow:0 30px 80px rgba(0,0,0,.4);animation:pop .24s cubic-bezier(.2,.9,.3,1.2);
+    position:relative;
+  }
+  @keyframes pop{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+  .modal-head{padding:20px 20px 14px;border-bottom:1px dashed #ead9cb;position:sticky;top:0;background:#fffdf9;z-index:1;}
+  .modal-head .modal-tag{
+    display:inline-flex;align-items:center;gap:6px;background:#fff0e8;color:var(--coral-dark);
+    font-size:10.5px;font-weight:800;letter-spacing:.1em;padding:5px 9px;border-radius:6px;margin-bottom:9px;
+  }
+  .modal-head h3{font-family:var(--serif);font-size:20px;margin:0 0 3px;letter-spacing:-.02em;}
+  .modal-head p{font-size:11.5px;color:var(--ink-faint);margin:0;line-height:1.5;}
+  .modal-close{
+    position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;
+    background:var(--cream-2);display:grid;place-items:center;color:var(--ink-soft);
+  }
+  .modal-close:hover{background:var(--peach);}
+  .modal-body{padding:16px 20px 20px;}
+  .order-receipt{border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+  .receipt-row{display:grid;grid-template-columns:84px 1fr;gap:10px;padding:9px 12px;font-size:12.5px;border-bottom:1px solid #f5ece4;}
+  .receipt-row:last-child{border-bottom:0;}
+  .receipt-row dt{color:var(--ink-faint);font-weight:700;margin:0;}
+  .receipt-row dd{margin:0;color:var(--ink);font-weight:600;word-break:break-word;white-space:pre-wrap;}
+  .receipt-total{background:#fff5ee;padding:12px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13.5px;margin-top:0;}
+  .receipt-total .amt{color:var(--coral-dark);font-size:16px;font-variant-numeric:tabular-nums;}
+  .modal-note{
+    margin-top:14px;background:#f6f1e9;border-radius:11px;padding:11px 13px;
+    font-size:11.5px;line-height:1.65;color:#6f6270;
+  }
+  .modal-note strong{color:var(--ink);}
+  .modal-status{
+    margin-top:12px;border-radius:11px;padding:11px 13px;font-size:11.5px;font-weight:700;line-height:1.65;
+  }
+  .modal-status.ok{background:#eef7f0;color:#2f6b4a;}
+  .modal-status.fail{background:#fff1ec;color:var(--coral-dark);font-weight:600;}
+  .modal-status a{color:var(--coral-dark);font-weight:800;text-decoration:underline;}
+  .agree-err{color:var(--coral-dark);font-size:11.5px;font-weight:700;margin:-10px 0 14px;}
+  .consent.invalid{color:var(--coral-dark);}
+  .btn[disabled]{opacity:.65;cursor:progress;transform:none;}
+  .modal-body .btn{width:100%;margin-top:14px;}
+
+  /* ========== 스크롤 등장 ========== */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.3,1);}
+  .reveal.in{opacity:1;transform:none;}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;}
+    .reveal{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 내비 ===== -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="멜로디레터 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+        </svg>
+      </span>
+      <span class="brand-name">멜로디레터<small>MELODY LETTER</small></span>
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#listen">샘플 듣기</a>
+      <a href="#pricing">상품·가격</a>
+      <a href="#how">제작 과정</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </nav>
+    <a class="nav-cta" href="#order">노래 선물하기</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ===== 히어로 ===== -->
+<section class="hero" id="listen">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="hero-badge"><span class="dot" aria-hidden="true"></span>샘플 3곡 공개 · 생일 · 청혼 · 부모님 칠순</span>
+      <h1>세상에 하나뿐인<br><em>그 사람의 노래</em></h1>
+      <p class="hero-sub">이름과 사연 몇 줄이면 충분해요. <strong>10분 만에</strong> 가사·보컬·커버까지 담아, 세상에 단 하나뿐인 노래로 선물합니다.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#order">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          노래 선물하기
+        </a>
+        <a class="btn btn-ghost" href="#sample-player">샘플 먼저 듣기</a>
+      </div>
+      <div class="hero-meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>평균 제작 10분</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>수정 1회 무료</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/></svg>MP3 영구 소장</span>
+      </div>
+    </div>
+
+    <!-- 앨범 플레이어 -->
+    <div id="sample-player">
+      <div class="player-card" id="playerCard">
+        <div class="cover-wrap">
+          <span class="cover-tag"><span class="live" aria-hidden="true"></span>실제 샘플</span>
+          <img id="coverImg" src="sample-birthday-cover.webp" alt="따뜻한 카페 테이블 위 생일 케이크를 그린 멜로디레터 커버 일러스트" width="1000" height="1000" fetchpriority="high" decoding="async" />
+          <div class="cover-caption">
+            <p class="t" id="coverTitle">서연이의 스물여덟 번째 봄날</p>
+            <p class="s" id="coverSub">생일 테마 · 어쿠스틱 팝 · 여성 보컬</p>
+          </div>
+        </div>
+        <div class="player-body">
+          <div class="sample-tabs" role="group" aria-label="샘플 곡 선택">
+            <button class="sample-tab is-active" type="button" data-sample="birthday" aria-pressed="true"><span class="em" aria-hidden="true">🎂</span>생일</button>
+            <button class="sample-tab" type="button" data-sample="propose" aria-pressed="false"><span class="em" aria-hidden="true">💍</span>청혼</button>
+            <button class="sample-tab" type="button" data-sample="parents" aria-pressed="false"><span class="em" aria-hidden="true">🌷</span>부모님 칠순</button>
+          </div>
+          <div class="player-top">
+            <div>
+              <p class="track-title" id="trackTitle">서연이의 스물여덟 번째 봄날</p>
+              <p class="track-meta" id="trackMeta">멜로디레터 샘플 01 · 01:31</p>
+            </div>
+            <button class="play-btn" id="playBtn" type="button" aria-label="샘플 곡 재생" aria-pressed="false">
+              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.87l10.5-6.5a1 1 0 0 0 0-1.74L9.5 4.63A1 1 0 0 0 8 5.5z"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+            </button>
+          </div>
+          <div class="seek-row">
+            <span class="time" id="curTime">0:00</span>
+            <input class="seek" id="seek" type="range" min="0" max="91" value="0" step="0.1" aria-label="재생 위치" />
+            <span class="time right" id="durTime">0:00</span>
+          </div>
+          <div class="wave" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="player-actions">
+            <button class="mini-btn" id="lyricToggle" type="button" aria-expanded="false" aria-controls="lyricCard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 11h10M4 17h7"/></svg>
+              가사 카드 보기
+            </button>
+            <a class="mini-btn" href="#order">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              나도 만들기
+            </a>
+          </div>
+          <div class="lyric-card collapsed" id="lyricCard" hidden>
+            <div class="lyric-head">
+              <span class="lyric-label" id="lyricLabel">Lyric Card · For 서연</span>
+              <span class="lyric-heart" aria-hidden="true">♥</span>
+            </div>
+            <p class="lyric-text" id="lyricText"></p>
+            <button class="lyric-more" id="lyricMore" type="button">가사 전체 보기 ↓</button>
+          </div>
+        </div>
+      </div>
+      <audio id="audio" src="sample-birthday.mp3" preload="metadata"></audio>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 신뢰 띠 ===== -->
+<div class="trust">
+  <div class="wrap trust-row">
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>주문 후 평균 10분 제작</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>가사·보컬 100% 맞춤</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/></svg>카톡으로 바로 전달</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>마음에 안 들면 1회 수정</div>
+  </div>
+</div>
+
+<!-- ===== 순간들 ===== -->
+<section class="reveal">
+  <div class="wrap">
+    <div class="moments-head">
+      <div>
+        <p class="eyebrow">For every moment</p>
+        <h2 class="title">이런 순간에, 노래가 됩니다</h2>
+        <p class="lead">말로는 부끄러운 마음도 노래가 되면 전해지니까요.</p>
+      </div>
+    </div>
+    <div class="moment-grid">
+      <button class="moment" type="button" data-theme="생일">
+        <span class="emoji" aria-hidden="true">🎂</span>
+        <span class="name">생일</span>
+        <span class="desc">태어나줘서 고마운 날</span>
+      </button>
+      <button class="moment" type="button" data-theme="청혼·프로포즈">
+        <span class="emoji" aria-hidden="true">💍</span>
+        <span class="name">청혼</span>
+        <span class="desc">평생을 함께하자는 말</span>
+      </button>
+      <button class="moment" type="button" data-theme="칠순·환갑">
+        <span class="emoji" aria-hidden="true">🌷</span>
+        <span class="name">부모님 칠순</span>
+        <span class="desc">고맙다는 말, 제대로</span>
+      </button>
+      <button class="moment" type="button" data-theme="결혼기념일">
+        <span class="emoji" aria-hidden="true">🕯️</span>
+        <span class="name">결혼기념일</span>
+        <span class="desc">함께한 시간을 노래로</span>
+      </button>
+      <button class="moment" type="button" data-theme="반려동물">
+        <span class="emoji" aria-hidden="true">🐾</span>
+        <span class="name">반려동물</span>
+        <span class="desc">말 못 하는 가족에게</span>
+      </button>
+      <button class="moment" type="button" data-theme="감사·응원">
+        <span class="emoji" aria-hidden="true">✉️</span>
+        <span class="name">감사·응원</span>
+        <span class="desc">졸업, 이직, 새 시작</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 상품 ===== -->
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Two ways to gift</p>
+      <h2 class="title">부담 없이, 마음은 제대로</h2>
+      <p class="lead">커피 두 잔 값으로 세상에 하나뿐인 선물을 준비하세요. 모든 상품은 주문 후 24시간 안에 전달됩니다.</p>
+    </div>
+
+    <div class="price-grid">
+      <!-- 베이직 -->
+      <div class="plan reveal">
+        <span class="plan-kicker">Basic</span>
+        <h3 class="plan-name">베이직</h3>
+        <p class="plan-desc">이름과 사연이 담긴 맞춤 노래 한 곡, 그 자체로 충분한 선물.</p>
+        <div class="plan-price"><span class="num">5,900</span><span class="won">원</span></div>
+        <p class="plan-price-note">1곡 기준 · 부가세 포함</p>
+        <ul class="features">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>맞춤 가사 + 보컬</b> 노래 1곡 (MP3)</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>가사 이미지 카드</b> (카톡 전송용)</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>1분 30초~2분 길이</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>수정 1회 무료</span></li>
+          <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg><span>전용 커버 일러스트</span></li>
+          <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg><span>15초 공유용 영상</span></li>
+        </ul>
+        <button class="btn btn-ghost" type="button" data-pick="basic">베이직으로 주문하기</button>
+        <p class="plan-note">노래만 필요할 때 가장 가벼운 선택</p>
+      </div>
+
+      <!-- 스페셜 -->
+      <div class="plan special reveal">
+        <span class="plan-flag">가장 많이 선택</span>
+        <span class="plan-kicker">Special</span>
+        <h3 class="plan-name">스페셜</h3>
+        <p class="plan-desc">노래·커버·영상까지 한 세트. 선물받는 순간이 완성됩니다.</p>
+        <div class="plan-price"><span class="num">9,900</span><span class="won">원</span></div>
+        <p class="plan-price-note">1세트 기준 · 부가세 포함</p>
+        <ul class="features">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>맞춤 가사 + 보컬</b> 노래 1곡 (MP3)</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>가사 이미지 카드</b> (카톡 전송용)</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>전용 커버 일러스트</b> (고화질)</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>15초 공유용 영상</b> (릴스·카톡)</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>수정 2회 무료</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>익일 오전까지 우선 제작</span></li>
+        </ul>
+        <button class="btn btn-primary" type="button" data-pick="special">스페셜로 주문하기</button>
+        <p class="plan-note">선물·이벤트용으로 가장 많이 선택되는 구성</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 제작 과정 ===== -->
+<section id="how">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">How it works</p>
+      <h2 class="title">사연만 보내주시면, 나머지는 저희가</h2>
+      <p class="lead">복잡한 절차 없이 세 단계. 주문서 작성부터 전달까지 하루면 충분합니다.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <h3>사연 들려주기</h3>
+        <p>받는 분 이름, 기념일, 떠오르는 추억이나 키워드, 원하는 분위기를 적어주세요. 길게 쓰지 않아도 괜찮아요.</p>
+        <span class="time">약 3분</span>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <h3>노래가 완성되면</h3>
+        <p>가사를 쓰고, 그 사연에 어울리는 목소리로 노래를 입힙니다. 커버 일러스트와 영상도 함께 준비돼요.</p>
+        <span class="time">평균 10분</span>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <h3>카톡으로 전달</h3>
+        <p>완성된 MP3·가사 카드·영상을 카카오톡이나 이메일로 보내드립니다. 바로 그날 선물할 수 있어요.</p>
+        <span class="time">24시간 이내</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 주문 폼 ===== -->
+<section class="order" id="order">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Order</p>
+      <h2 class="title">지금, 그 사람을 위한<br>노래를 주문하세요</h2>
+      <p class="lead">아래 내용을 적어 보내주시면 담당자가 확인한 뒤 연락처로 입금 계좌와 제작 안내를 보내드립니다. 입금이 확인되면 바로 제작이 시작됩니다.</p>
+    </div>
+
+    <div class="order-inner">
+      <aside class="order-aside">
+        <div class="aside-card">
+          <h4>이렇게 채워주세요</h4>
+          <p>“고등학교 때 매일 같이 먹던 분식집”, “항상 나를 응원해주는 엄마”처럼 짧은 한 줄이면 충분해요. 구체적일수록 가사가 살아납니다.</p>
+        </div>
+        <div class="aside-card">
+          <h4>이런 건 빼주세요</h4>
+          <p>실명·전화번호·주소 같은 민감한 개인정보는 가사에 넣지 않아요. 타인의 저작물(기존 곡 가사·멜로디)을 그대로 사용하는 요청도 어렵습니다.</p>
+        </div>
+        <div class="aside-card">
+          <h4>결제는 입금으로</h4>
+          <p>주문서를 보내주시면 확인 후 연락처로 <strong>입금 계좌와 제작 안내</strong>를 보내드립니다. 입금 확인 후 평균 10분~24시간 내 전달해 드려요.</p>
+        </div>
+      </aside>
+
+      <form class="form-card" id="orderForm" novalidate>
+        <h3 class="form-title">주문서 작성</h3>
+        <p class="form-sub">* 표시는 필수 입력이에요.</p>
+
+        <div class="plan-pick field" role="radiogroup" aria-label="상품 선택">
+          <div class="chip"><input type="radio" name="plan" id="planBasic" value="베이직" checked><label for="planBasic"><span><b>베이직</b><i>5,900원 · MP3+가사</i></span></label></div>
+          <div class="chip"><input type="radio" name="plan" id="planSpecial" value="스페셜"><label for="planSpecial"><span><b>스페셜</b><i>9,900원 · +커버+영상</i></span></label></div>
+        </div>
+
+        <div class="field-row">
+          <div class="field" id="f-name">
+            <label for="toName">받는 분 이름<span class="req">*</span></label>
+            <input class="input" id="toName" name="toName" type="text" placeholder="예: 서연" autocomplete="off" required>
+            <p class="field-error">받는 분 이름을 적어주세요.</p>
+          </div>
+          <div class="field" id="f-theme">
+            <label for="theme">기념일 종류<span class="req">*</span></label>
+            <select class="select" id="theme" name="theme" required>
+              <option value="" selected disabled>선택해주세요</option>
+              <option>생일</option>
+              <option>청혼·프로포즈</option>
+              <option>칠순·환갑</option>
+              <option>결혼기념일</option>
+              <option>반려동물</option>
+              <option>감사·응원</option>
+              <option>기타</option>
+            </select>
+            <p class="field-error">기념일 종류를 골라주세요.</p>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="annivDate">기념일 날짜<span class="opt">선택</span></label>
+            <input class="input" id="annivDate" name="annivDate" type="date">
+          </div>
+          <div class="field">
+            <label for="deliverBy">받고 싶은 시점<span class="opt">선택</span></label>
+            <select class="select" id="deliverBy" name="deliverBy">
+              <option>가능한 빨리</option>
+              <option>오늘 안으로</option>
+              <option>내일까지</option>
+              <option>3일 이내</option>
+              <option>일주일 이내</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" id="f-story">
+          <label for="story">넣고 싶은 추억·키워드<span class="req">*</span></label>
+          <textarea class="textarea" id="story" name="story" placeholder="예: 고등학교 때 매일 같이 먹던 분식집, 늦게까지 기다려주던 언니, 요즘 시작한 요가…" required></textarea>
+          <p class="field-error">사연이나 키워드를 한 줄 이상 적어주세요.</p>
+        </div>
+
+        <div class="field">
+          <span class="label">원하는 분위기<span class="opt">선택</span></span>
+          <div class="chips" role="radiogroup" aria-label="원하는 분위기">
+            <div class="chip"><input type="radio" name="mood" id="m1" value="따뜻한 어쿠스틱" checked><label for="m1"><span>따뜻한 어쿠스틱</span></label></div>
+            <div class="chip"><input type="radio" name="mood" id="m2" value="잔잔한 피아노"><label for="m2"><span>잔잔한 피아노</span></label></div>
+            <div class="chip"><input type="radio" name="mood" id="m3" value="신나는 팝"><label for="m3"><span>신나는 팝</span></label></div>
+            <div class="chip"><input type="radio" name="mood" id="m4" value="재즈·보사노바"><label for="m4"><span>재즈·보사노바</span></label></div>
+            <div class="chip"><input type="radio" name="mood" id="m5" value="R&B"><label for="m5"><span>R&amp;B</span></label></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label">보컬<span class="opt">선택</span></span>
+          <div class="chips" role="radiogroup" aria-label="보컬">
+            <div class="chip"><input type="radio" name="vocal" id="v1" value="여성 보컬" checked><label for="v1"><span>여성 보컬</span></label></div>
+            <div class="chip"><input type="radio" name="vocal" id="v2" value="남성 보컬"><label for="v2"><span>남성 보컬</span></label></div>
+            <div class="chip"><input type="radio" name="vocal" id="v3" value="아이 목소리"><label for="v3"><span>아이 목소리</span></label></div>
+            <div class="chip"><input type="radio" name="vocal" id="v4" value="상관없음"><label for="v4"><span>상관없음</span></label></div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field" id="f-contact">
+            <label for="contact">연락처<span class="req">*</span></label>
+            <input class="input" id="contact" name="contact" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel" required>
+            <p class="field-error">연락받으실 번호를 정확히 적어주세요.</p>
+          </div>
+          <div class="field">
+            <label for="fromName">보내는 분<span class="opt">선택</span></label>
+            <input class="input" id="fromName" name="fromName" type="text" placeholder="예: 지은" autocomplete="name">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="memo">추가로 전하고 싶은 말<span class="opt">선택</span></label>
+          <input class="input" id="memo" name="memo" type="text" placeholder="예: 가사에 '분식집'이라는 단어 꼭 넣어주세요">
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" id="agree" required>
+          <span>주문 제작을 위한 개인정보(이름·연락처) 수집·이용에 동의합니다. 완성 후 <a href="#privacy">7일 뒤 자동 파기</a>.</span>
+        </label>
+
+        <button class="btn btn-primary" type="submit" id="submitBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
+          주문서 보내기
+        </button>
+        <p class="form-foot">주문서를 보내주시면 확인 후 연락처로 입금 계좌와 제작 안내를 보내드립니다.<br>입금 확인 후 평균 10분~24시간 내 전달해 드려요.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2 class="title">자주 묻는 질문</h2>
+      <p class="lead">더 궁금한 점은 주문서에 남겨주시면 답변드릴게요.</p>
+    </div>
+    <div class="faq-list reveal">
+      <details open>
+        <summary>제작에 얼마나 걸리나요? <span class="plus" aria-hidden="true">+</span></summary>
+        <p class="answer">사연을 확인한 뒤 <strong>평균 10분 안에</strong> 첫 버전을 보내드리고, 수정까지 포함해 <strong>24시간 이내</strong>에 최종 파일을 전달합니다. 급한 경우 주문서에 ‘오늘 안으로’를 선택해주세요.</p>
+      </details>
+      <details>
+        <summary>마음에 안 들면 고칠 수 있나요? <span class="plus" aria-hidden="true">+</span></summary>
+        <p class="answer">네. <strong>베이직 1회, 스페셜 2회</strong> 무료 수정이 가능합니다. 가사 일부 교체, 분위기 변경, 이름 발음 수정 등이 해당돼요. 곡 전체를 새로 만드는 수준의 변경은 추가 비용이 있을 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>어떤 파일로 받게 되나요? <span class="plus" aria-hidden="true">+</span></summary>
+        <p class="answer">MP3 음원과 카톡으로 바로 보낼 수 있는 가사 이미지 카드를 드립니다. 스페셜은 여기에 <strong>정사각형 커버 일러스트(고화질)</strong>와 <strong>15초 공유용 영상(MP4)</strong>이 더해집니다.</p>
+      </details>
+      <details>
+        <summary>노래는 어떻게 전달되나요? <span class="plus" aria-hidden="true">+</span></summary>
+        <p class="answer">주문서에 적어주신 연락처로 <strong>카카오톡 또는 이메일</strong>을 통해 파일 링크를 보내드립니다. 받는 분께 직접 보내고 싶으시면, 전달용 링크를 따로 만들어 드릴 수도 있어요.</p>
+      </details>
+      <details>
+        <summary>환불은 어떻게 되나요? <span class="plus" aria-hidden="true">+</span></summary>
+        <p class="answer">제작이 시작되기 전에는 <strong>전액 환불</strong> 가능합니다. 첫 시안을 받으신 뒤에는 제작 비용을 제외하고 환불해 드려요. 완성 파일을 전달받은 뒤에는 단순 변심 환불이 어렵습니다.</p>
+      </details>
+      <details>
+        <summary>가사에 회사명이나 민감한 내용을 넣어도 되나요? <span class="plus" aria-hidden="true">+</span></summary>
+        <p class="answer">회사명·브랜드명은 괜찮지만, <strong>주민번호·계좌번호·상세 주소</strong> 같은 민감 정보는 넣지 않아요. 기존 곡의 가사·멜로디를 그대로 사용하는 요청은 저작권 문제로 어렵습니다.</p>
+      </details>
+      <details>
+        <summary>상업적으로 사용해도 되나요? <span class="plus" aria-hidden="true">+</span></summary>
+        <p class="answer">개인 선물 용도로는 자유롭게 사용하실 수 있어요. 광고·판매 등 <strong>상업적 사용</strong>은 별도로 문의해주세요. 학교·회사 행사에 쓰는 경우도 미리 알려주시면 안내드립니다.</p>
+      </details>
+      <details id="privacy">
+        <summary>개인정보는 어떻게 보관하나요? <span class="plus" aria-hidden="true">+</span></summary>
+        <p class="answer">받는 분 이름과 연락처는 <strong>제작과 전달 목적으로만</strong> 사용하고, 납품이 끝난 뒤 <strong>7일 안에 파기</strong>합니다. 사연에 민감한 정보가 섞여 있으면 가사에서 빼고 미리 알려드려요.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 최종 CTA ===== -->
+<section class="final">
+  <div class="wrap">
+    <div class="final-card reveal">
+      <h2>오늘은 말 대신<br>노래를 선물해보세요</h2>
+      <p>이름과 사연만 있으면, 10분 뒤엔 세상에 하나뿐인 노래가 됩니다.</p>
+      <a class="btn" href="#order">노래 선물하기 · 5,900원부터</a>
+      <p class="final-note">주문 후 24시간 이내 전달 · 수정 1회 무료</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== 푸터 ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </span>
+        <span>멜로디레터<small>MELODY LETTER</small></span>
+      </div>
+      <nav class="foot-links" aria-label="푸터 메뉴">
+        <a href="#pricing">상품·가격</a>
+        <a href="#how">제작 과정</a>
+        <a href="#faq">자주 묻는 질문</a>
+        <a href="#order">주문하기</a>
+      </nav>
+    </div>
+    <p class="foot-info">
+      <strong>멜로디레터</strong> · 운영 이셀컴퍼니 · 대표 정구화<br>
+      사업자등록번호 867-48-01082 · 통신판매업신고 제2024-부천소사-0359호<br>
+      고객센터 <a href="mailto:macerygood@gmail.com">macerygood@gmail.com</a><br>
+      모든 음원·커버 일러스트는 AI 협업으로 제작됩니다.<br>
+      © 2026 Melody Letter. All rights reserved.
+    </p>
+  </div>
+</footer>
+
+<!-- ===== 모바일 고정 CTA ===== -->
+<div class="sticky-cta" id="stickyCta" aria-hidden="true">
+  <p class="price-tag">5,900원부터 · 평균 10분 제작</p>
+  <a class="btn btn-primary" href="#order">노래 선물하기</a>
+</div>
+
+<!-- ===== 주문 미리보기 모달 ===== -->
+<div class="modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span class="modal-tag">주문 접수</span>
+      <h3 id="modalTitle">주문서가 접수되었습니다</h3>
+      <p id="modalDesc">확인 후 연락처로 입금 계좌와 제작 안내를 보내드립니다.</p>
+      <button class="modal-close" type="button" id="modalClose" aria-label="닫기">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <dl class="order-receipt" id="receipt"></dl>
+      <div class="receipt-total"><span>입금 예정 금액</span><span class="amt" id="receiptAmt">5,900원</span></div>
+      <p class="modal-status" id="modalStatus" hidden></p>
+      <div class="modal-note">
+        <strong>다음 단계 안내</strong><br>
+        주문서를 보내주시면 확인 후 연락처로 입금 계좌와 제작 안내를 보내드립니다. 입금 확인 후 평균 10분~24시간 내 전달해 드려요.
+      </div>
+      <button class="btn btn-ghost" type="button" id="modalOk">확인</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 1. 샘플 오디오 플레이어 ---------- */
+  var audio = document.getElementById('audio');
+  var card = document.getElementById('playerCard');
+  var playBtn = document.getElementById('playBtn');
+  var seek = document.getElementById('seek');
+  var curTime = document.getElementById('curTime');
+  var durTime = document.getElementById('durTime');
+  var seeking = false;
+
+  /* ---------- 샘플 3곡 (생일 · 청혼 · 부모님 칠순) ---------- */
+  var SAMPLES = {
+    birthday: {
+      cover: 'sample-birthday-cover.webp',
+      alt: '따뜻한 카페 테이블 위 생일 케이크를 그린 멜로디레터 커버 일러스트',
+      title: '서연이의 스물여덟 번째 봄날',
+      sub: '생일 테마 · 어쿠스틱 팝 · 여성 보컬',
+      meta: '멜로디레터 샘플 01 · 01:31',
+      lyricLabel: 'Lyric Card · For 서연',
+      audio: 'sample-birthday.mp3',
+      seconds: 91,
+      highlight: [5, 8],
+      lyric: [
+        '올해도 어김없이 돌아온 너의 날',
+        '함께 웃던 카페와 밤늦은 통화들',
+        '바쁜 하루 속에서도 네가 웃을 때마다',
+        '괜히 나까지 마음이 따뜻해지곤 해',
+        '',
+        '생일 축하해 서연아 오늘만큼은',
+        '세상에서 제일 빛나는 하루가 되길',
+        '네가 걸어가는 스물여덟의 모든 계절에',
+        '행운과 웃음이 가득하길 진심으로 바라',
+        '',
+        '소중한 너의 스물여덟 번째 봄날',
+        '언제나 난 너의 편이 되어줄게'
+      ]
+    },
+    propose: {
+      cover: 'sample-propose-cover.webp',
+      alt: '햇살 드는 테이블 위 작은 반지함과 꽃다발을 그린 청혼 테마 커버 일러스트',
+      title: '결혼해 줘, 나의 사람아',
+      sub: '청혼 테마 · 피아노 발라드 · 남성 보컬',
+      meta: '멜로디레터 샘플 02 · 01:27',
+      lyricLabel: 'Lyric Card · For 그대',
+      audio: 'sample-propose.mp3',
+      seconds: 87,
+      highlight: [5, 8],
+      lyric: [
+        '스무 살 겨울 처음 너를 만나',
+        '말 한마디에 하루가 길어졌어',
+        '횡단보도 앞 멈춘 발걸음',
+        '그때 이미 난 알았던 것 같아',
+        '',
+        '결혼해 줘 나의 사람아',
+        '이 목소리 끝에 네 이름만 남게',
+        '남은 계절을 네 곁에서',
+        '천천히 늙어가고 싶어',
+        '',
+        '주머니 속 작은 반지 하나',
+        '떨리는 손을 네 앞에 내밀어',
+        '별말 없이도 알 수 있겠니',
+        '내 하루의 끝은 언제나 너야'
+      ]
+    },
+    parents: {
+      cover: 'sample-parents-cover.webp',
+      alt: '햇살 드는 방 안 카네이션 꽃다발과 손편지를 그린 부모님 칠순 테마 커버 일러스트',
+      title: '칠십 년의 손, 고맙습니다',
+      sub: '부모님 칠순 · 어쿠스틱 발라드 · 여성 보컬',
+      meta: '멜로디레터 샘플 03 · 01:26',
+      lyricLabel: 'Lyric Card · For 엄마 아빠',
+      audio: 'sample-parents.mp3',
+      seconds: 86,
+      highlight: [5, 8],
+      lyric: [
+        '새벽 다섯 시 불 켜두던 부엌',
+        '내 도시락 위에 담긴 그 마음',
+        '말하지 않아도 알았던 사랑',
+        '그게 나를 여기까지 데려왔어',
+        '',
+        '고맙습니다 우리 엄마 아빠',
+        '칠십 년을 서로의 손 잡고',
+        '이제는 내가 안아드릴게',
+        '남은 날들 천천히 함께 걸어요',
+        '',
+        '주름진 손에 마디마디 새겨진',
+        '말 못 했던 그 많은 날들',
+        '오늘은 내가 큰 소리로 말할게',
+        '당신의 딸로 태어나 행복해요'
+      ]
+    }
+  };
+  var currentKey = 'birthday';
+  var currentSample = SAMPLES.birthday;
+
+  function renderLyric(s){
+    var box = document.getElementById('lyricText');
+    box.textContent = '';
+    for(var i = 0; i < s.lyric.length; i++){
+      var line = document.createElement('span');
+      line.className = 'l' + (i >= s.highlight[0] && i <= s.highlight[1] ? ' hl' : '');
+      line.textContent = s.lyric[i] || '\u00A0';
+      box.appendChild(line);
+    }
+  }
+
+  function selectSample(key, autoplay){
+    var s = SAMPLES[key];
+    if(!s) return;
+    var wasPlaying = !audio.paused && !audio.ended;
+    audio.pause();
+    currentKey = key;
+    currentSample = s;
+    var img = document.getElementById('coverImg');
+    img.src = s.cover;
+    img.alt = s.alt;
+    document.getElementById('coverTitle').textContent = s.title;
+    document.getElementById('coverSub').textContent = s.sub;
+    document.getElementById('trackTitle').textContent = s.title;
+    document.getElementById('trackMeta').textContent = s.meta;
+    document.getElementById('lyricLabel').textContent = s.lyricLabel;
+    renderLyric(s);
+    audio.src = s.audio;
+    seek.max = s.seconds;
+    seek.value = 0;
+    seek.style.setProperty('--p', '0%');
+    curTime.textContent = '0:00';
+    durTime.textContent = fmt(s.seconds, true);
+    Array.prototype.forEach.call(document.querySelectorAll('.sample-tab'), function(btn){
+      var on = btn.getAttribute('data-sample') === key;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if(wasPlaying || autoplay){
+      var p = audio.play();
+      if(p && p.catch) p.catch(function(){ setPlaying(false); });
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.sample-tab'), function(btn){
+    btn.addEventListener('click', function(){
+      var key = btn.getAttribute('data-sample');
+      if(key === currentKey) return;
+      selectSample(key, false);
+    });
+  });
+
+  function fmt(sec, round){
+    if(!isFinite(sec) || sec < 0) sec = 0;
+    if(round) sec = Math.round(sec);
+    var m = Math.floor(sec / 60);
+    var s = Math.floor(sec % 60);
+    return m + ':' + (s < 10 ? '0' + s : s);
+  }
+  function paintProgress(){
+    var d = audio.duration || currentSample.seconds;
+    var pct = d ? (audio.currentTime / d) * 100 : 0;
+    seek.style.setProperty('--p', pct + '%');
+    curTime.textContent = fmt(audio.currentTime);
+    if(!seeking) seek.value = audio.currentTime;
+  }
+  function setPlaying(on){
+    card.classList.toggle('playing', on);
+    playBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    playBtn.setAttribute('aria-label', on ? '샘플 곡 일시정지' : '샘플 곡 재생');
+  }
+
+  playBtn.addEventListener('click', function(){
+    if(audio.paused){
+      var p = audio.play();
+      if(p && p.catch) p.catch(function(){ setPlaying(false); });
+    }else{
+      audio.pause();
+    }
+  });
+  audio.addEventListener('play', function(){ setPlaying(true); });
+  audio.addEventListener('pause', function(){ setPlaying(false); });
+  audio.addEventListener('ended', function(){ setPlaying(false); audio.currentTime = 0; paintProgress(); });
+  audio.addEventListener('loadedmetadata', function(){
+    seek.max = audio.duration || currentSample.seconds;
+    durTime.textContent = fmt(audio.duration, true);
+  });
+  audio.addEventListener('timeupdate', paintProgress);
+  seek.addEventListener('input', function(){
+    seeking = true;
+    curTime.textContent = fmt(parseFloat(seek.value));
+    var d = audio.duration || currentSample.seconds;
+    seek.style.setProperty('--p', (parseFloat(seek.value) / d * 100) + '%');
+  });
+  seek.addEventListener('change', function(){
+    audio.currentTime = parseFloat(seek.value);
+    seeking = false;
+  });
+  durTime.textContent = fmt(currentSample.seconds, true);
+  seek.style.setProperty('--p','0%');
+  renderLyric(currentSample);
+
+  /* ---------- 2. 가사 카드 펼치기 ---------- */
+  var lyricCard = document.getElementById('lyricCard');
+  var lyricToggle = document.getElementById('lyricToggle');
+  var lyricMore = document.getElementById('lyricMore');
+
+  lyricToggle.addEventListener('click', function(){
+    var isHidden = lyricCard.hidden;
+    lyricCard.hidden = !isHidden;
+    lyricToggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+    if(isHidden){
+      lyricCard.classList.add('collapsed');
+      lyricMore.textContent = '가사 전체 보기 ↓';
+    }
+  });
+  lyricMore.addEventListener('click', function(){
+    var collapsed = lyricCard.classList.toggle('collapsed');
+    lyricMore.textContent = collapsed ? '가사 전체 보기 ↓' : '가사 접기 ↑';
+  });
+
+  /* ---------- 3. 테마 카드 → 주문서 연결 ---------- */
+  var themeSelect = document.getElementById('theme');
+  Array.prototype.forEach.call(document.querySelectorAll('.moment'), function(btn){
+    btn.addEventListener('click', function(){
+      var theme = btn.getAttribute('data-theme');
+      var found = false;
+      Array.prototype.forEach.call(themeSelect.options, function(opt){
+        if(opt.value === theme || opt.textContent === theme){ themeSelect.value = opt.value || opt.textContent; found = true; }
+      });
+      if(!found && theme === '감사·응원'){ themeSelect.value = '감사·응원'; }
+      clearError('f-theme');
+      document.getElementById('order').scrollIntoView({behavior:'smooth', block:'start'});
+      setTimeout(function(){ document.getElementById('toName').focus({preventScroll:true}); }, 450);
+    });
+  });
+
+  /* ---------- 4. 상품 선택 버튼 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pick]'), function(btn){
+    btn.addEventListener('click', function(){
+      var which = btn.getAttribute('data-pick');
+      document.getElementById(which === 'special' ? 'planSpecial' : 'planBasic').checked = true;
+      document.getElementById('order').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  /* ---------- 5. 폼 검증 + 주문 미리보기 ---------- */
+  var form = document.getElementById('orderForm');
+  var modal = document.getElementById('orderModal');
+  var receipt = document.getElementById('receipt');
+  var receiptAmt = document.getElementById('receiptAmt');
+  var lastFocus = null;
+
+  function clearError(id){
+    var f = document.getElementById(id);
+    if(f) f.classList.remove('invalid');
+  }
+  function showAgreeError(){
+    var wrap = document.querySelector('.consent');
+    if(!wrap) return;
+    wrap.classList.add('invalid');
+    if(!document.getElementById('agreeErr')){
+      var err = document.createElement('p');
+      err.id = 'agreeErr';
+      err.className = 'agree-err';
+      err.textContent = '개인정보 수집·이용에 동의해주세요.';
+      wrap.parentNode.insertBefore(err, wrap.nextSibling);
+    }
+  }
+  function hideAgreeError(){
+    var err = document.getElementById('agreeErr');
+    if(err) err.parentNode.removeChild(err);
+    var wrap = document.querySelector('.consent');
+    if(wrap) wrap.classList.remove('invalid');
+  }
+  document.getElementById('agree').addEventListener('change', function(){
+    if(this.checked) hideAgreeError();
+  });
+  function setError(id){
+    var f = document.getElementById(id);
+    if(f) f.classList.add('invalid');
+  }
+  function val(id){ return (document.getElementById(id).value || '').trim(); }
+  function checkedVal(name){
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function addRow(label, value, id){
+    if(!value) return;
+    var row = document.createElement('div');
+    row.className = 'receipt-row';
+    if(id) row.id = id;
+    var dt = document.createElement('dt');
+    dt.textContent = label;
+    var dd = document.createElement('dd');
+    dd.textContent = value;
+    row.appendChild(dt); row.appendChild(dd);
+    receipt.appendChild(row);
+  }
+
+  /* ---------- 5-1. 주문서 전송 (Google Form 접수) ---------- */
+  var ORDER_ENDPOINT = 'https://docs.google.com/forms/d/e/1FAIpQLSf3Lsg1pVgThdVun_v2bNlxL-DqrQDmTAN7z3FIYnQfOdGf5g/formResponse';
+  var ORDER_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSf3Lsg1pVgThdVun_v2bNlxL-DqrQDmTAN7z3FIYnQfOdGf5g/viewform';
+  var ORDER_ENTRY = {
+    plan: 'entry.960428711',
+    theme: 'entry.901605454',
+    toName: 'entry.1913159523',
+    deliverBy: 'entry.914468857',
+    story: 'entry.1607087817',
+    mood: 'entry.132440293',
+    vocal: 'entry.967817434',
+    contact: 'entry.793516730',
+    fromName: 'entry.1947857582',
+    memo: 'entry.7014227',
+    annivDate: 'entry.1362917765'
+  };
+
+  function submitOrder(order){
+    var status = document.getElementById('modalStatus');
+    var btn = document.getElementById('submitBtn');
+    status.hidden = true;
+    status.className = 'modal-status';
+    status.textContent = '';
+    btn.disabled = true;
+    var fd = new FormData();
+    Object.keys(ORDER_ENTRY).forEach(function(k){
+      var v = order[k];
+      if(v) fd.append(ORDER_ENTRY[k], v);
+    });
+    var req;
+    try{
+      req = fetch(ORDER_ENDPOINT, { method: 'POST', mode: 'no-cors', body: fd });
+    }catch(err){
+      req = Promise.reject(err);
+    }
+    req.then(function(){
+      status.hidden = false;
+      status.className = 'modal-status ok';
+      status.textContent = '주문서를 보냈어요. 확인 후 연락처로 입금 계좌와 제작 안내를 보내드립니다.';
+    }, function(){
+      status.hidden = false;
+      status.className = 'modal-status fail';
+      var stRow = document.getElementById('receiptStatus');
+      if(stRow && stRow.querySelector('dd')) stRow.querySelector('dd').textContent = '전송 실패 · 아래 링크로 다시 보내기';
+      status.innerHTML = '지금 이 화면에서는 외부 전송이 막혀 있어요. 아래 링크로 같은 내용을 한 번만 보내주세요.<br>';
+      var link = document.createElement('a');
+      link.href = ORDER_FORM_URL;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = '구글 주문서 열기';
+      status.appendChild(link);
+    }).then(function(){
+      btn.disabled = false;
+    });
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var ok = true;
+    ['f-name','f-theme','f-story','f-contact'].forEach(clearError);
+
+    if(!val('toName')){ setError('f-name'); ok = false; }
+    if(!val('theme')){ setError('f-theme'); ok = false; }
+    if(!val('story') || val('story').length < 2){ setError('f-story'); ok = false; }
+    var phone = val('contact').replace(/[^0-9]/g, '');
+    if(phone.length < 9){ setError('f-contact'); ok = false; }
+    if(!document.getElementById('agree').checked){
+      showAgreeError();
+      ok = false;
+    }else{
+      hideAgreeError();
+    }
+    if(!ok){
+      var firstBad = form.querySelector('.field.invalid') || document.querySelector('.agree-err');
+      if(firstBad) firstBad.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+
+    var plan = checkedVal('plan') || '베이직';
+    var price = plan === '스페셜' ? '9,900원' : '5,900원';
+    var order = {
+      plan: plan,
+      theme: val('theme'),
+      annivDate: val('annivDate'),
+      deliverBy: val('deliverBy'),
+      toName: val('toName'),
+      story: val('story'),
+      mood: checkedVal('mood'),
+      vocal: checkedVal('vocal'),
+      contact: val('contact'),
+      fromName: val('fromName'),
+      memo: val('memo')
+    };
+
+    receipt.innerHTML = '';
+    addRow('상품', plan + ' (' + price + ')');
+    addRow('받는 분', order.toName);
+    addRow('기념일', order.theme);
+    addRow('기념일 날짜', order.annivDate);
+    addRow('받고 싶은 시점', order.deliverBy);
+    addRow('추억·키워드', order.story);
+    addRow('분위기', order.mood);
+    addRow('보컬', order.vocal);
+    addRow('보내는 분', order.fromName);
+    addRow('연락처', order.contact);
+    addRow('추가 요청', order.memo);
+    addRow('접수 상태', '주문 접수 · 입금 안내 대기', 'receiptStatus');
+
+    receiptAmt.textContent = price;
+
+    lastFocus = document.activeElement;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function(){ document.getElementById('modalClose').focus(); }, 60);
+
+    submitOrder(order);
+  });
+
+  function closeModal(){
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('modalOk').addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){
+    if(!modal.classList.contains('open')) return;
+    if(e.key === 'Escape'){ closeModal(); return; }
+    if(e.key !== 'Tab') return;
+    var items = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+    if(!items.length) return;
+    var first = items[0], last = items[items.length - 1];
+    if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  });
+
+  /* ---------- 9. 해시로 FAQ 항목 열기 ---------- */
+  function openHashFaq(){
+    if(!location.hash || location.hash.length < 2) return;
+    var el;
+    try { el = document.querySelector(location.hash); } catch(e){ return; }
+    if(el && el.tagName === 'DETAILS') el.open = true;
+  }
+  window.addEventListener('hashchange', openHashFaq);
+  openHashFaq();
+
+  /* ---------- 8. 기념일 날짜 최소값 = 오늘 ---------- */
+  var dateInput = document.getElementById('annivDate');
+  if(dateInput){
+    var now = new Date();
+    var pad = function(n){ return n < 10 ? '0' + n : '' + n; };
+    dateInput.min = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+  }
+
+  /* ---------- 6. 모바일 고정 CTA ---------- */
+  var sticky = document.getElementById('stickyCta');
+  var heroBottom = document.querySelector('.hero').offsetTop + document.querySelector('.hero').offsetHeight;
+  var orderSection = document.getElementById('order');
+
+  function onScroll(){
+    var y = window.pageYOffset;
+    var orderTop = orderSection.offsetTop - 220;
+    var orderBottom = orderTop + orderSection.offsetHeight + 80;
+    var show = y > heroBottom - 80 && !(y > orderTop && y < orderBottom);
+    sticky.classList.toggle('show', show);
+    sticky.setAttribute('aria-hidden', show ? 'false' : 'true');
+    if('inert' in sticky) sticky.inert = !show;
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  /* ---------- 7. 스크롤 등장 ---------- */
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    Array.prototype.forEach.call(document.querySelectorAll('.reveal'), function(el){ io.observe(el); });
+  }else{
+    Array.prototype.forEach.call(document.querySelectorAll('.reveal'), function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
